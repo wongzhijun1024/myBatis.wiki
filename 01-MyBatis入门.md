@@ -1,20 +1,27 @@
-### `一，MyBatis介绍`
+### 一，MyBatis介绍
 - `MyBatis 是支持普通SQL查询,存储过程和高级映射的优秀持久层框架。`
 - `MyBatis消除了几乎所有的JDBC代码和参数的手工设置以及结果集的检索。`
 - `MyBatis 使用简单的XML或注解用于配置和原始映射,将接口和 Java 的 POJOs映射成数据库中的记录。`
 
-### `二，配置MyBatis环境`
-##### `（1）创建Maven项目`
-##### `（2）添加架包依赖`
-`在pom.xml添加配置文件`
+### 二，配置MyBatis环境
+##### （1）创建Maven项目
+##### （2）添加架包依赖
+在pom.xml添加配置文件，可能会因为mysql版本问题引起错误
 ```
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.ff</groupId>
+	<artifactId>batis</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>war</packaging>
+
 	<dependencies>
 		<!--2: 数据库相关 -->
 		<dependency>
 			<groupId>mysql</groupId>
 			<artifactId>mysql-connector-java</artifactId>
-			<version>5.1.35</version>
-			<scope>runtime</scope>
+			<version>8.0.17</version>
 		</dependency>
 		<!-- DAO框架:MyBatis -->
 		<dependency>
@@ -45,9 +52,10 @@
 			</plugin>
 		</plugins>
 	</build>
+</project>
 ```
 
-### `三，在资源文件中创建mybatis.xml的配置文件`
+### 三，在资源文件中创建mybatis.xml的配置文件
 
 
 ```
@@ -62,10 +70,10 @@ PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
 				<property name="autoCommit" value="false" />
 			</transactionManager>
 			<dataSource type="POOLED">
-				<property name="driver" value="com.mysql.jdbc.Driver" />
-				<property name="url" value="jdbc:mysql://127.0.0.1:3306/xhdb?useUnicode=true&amp;characterEncoding=UTF-8" />
+				<property name="driver" value="com.mysql.cj.jdbc.Driver" />
+				<property name="url" value="jdbc:mysql://127.0.0.1:3306/sky?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=UTC" />
 				<property name="username" value="root" />
-				<property name="password" value="123" />
+				<property name="password" value="root" />
 			</dataSource>
 		</environment>
 	</environments>
@@ -75,7 +83,7 @@ PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
 </configuration>
 ```
 
-### `四，配置对象的配置文件`
+### 四，配置对象的配置文件
 
 
 ```
@@ -94,7 +102,7 @@ PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
 
 ```
 
-### `五，创建TeacherMapper接口`
+### 五，创建TeacherMapper接口
 
 ```
 public interface TeacherMapper {
@@ -104,7 +112,7 @@ public interface TeacherMapper {
 	public List<Teacher> selectAllTeacher();
 }
 ```
-### `六，创建Teacher对象` 
+### 六，创建Teacher对象
 
 `Teacher`
 ```
@@ -117,7 +125,7 @@ public class Teacher {
 }
 ```
 
-### `七，创建工具类`
+### 七，创建工具类
 
 ```
 public class DBUtil {
