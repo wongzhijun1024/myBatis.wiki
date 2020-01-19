@@ -157,4 +157,50 @@ public void insertTeacherTest() {
 
 映射文件对应的mapper接口方法返回值分为两类：“增删改”和“查询”
 
-1，增删改的返回值类型
+#### 1，增删改的返回值类型
+
+Mapper中接口的增删改的抽象方法返回值类型可以是void，也可以设置成int，int表示操作影响了多少条记录,映射文件中不用设置返回值类型。
+
+##### （1）删除示例
+
+```
+   <delete id="deleteAllTeacher">
+      	delete from teacher
+   </delete>
+```
+
+public void *deleteAllTeacher()*
+
+*或* 
+
+public int deleteAllTeacher()
+
+##### （2）更新示例
+
+```
+  <update id="updateSex">
+    	  update teacher set sex=#{newSex} where sex=#{oldSex}
+   </update>
+```
+
+public void updateSex(@Param("newSex")String newSex, @Param("oldSex") String oldSex)
+
+*或* 
+
+public int updateSex(@Param("newSex")String newSex, @Param("oldSex") String oldSex)
+
+##### （3）插入示例
+
+```
+  <insert id="insertTeacher">
+     	 insert into teacher(name, sex, age, pwd)
+     	 values(#{name},#{sex},#{age},#{pwd})
+   </insert>
+```
+
+public void insertTeacher(@Param("name")String name, @Param("sex") String sex,@Param("age")int age, @Param("pwd")String pwd);
+
+*或* 
+
+public int insertTeacher(@Param("name")String name, @Param("sex") String sex,@Param("age")int age, @Param("pwd")String pwd);
+
